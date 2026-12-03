@@ -1,0 +1,12 @@
+{
+  "id": "wizelens",
+  "name": "WizeLens",
+  "description": "Read-only access to your WizeLens traces, errors, slow queries, logs, metrics, and alerts.",
+  "type": "streamable-http",
+  "url": "https://mcp.wizelens.com",
+  "link": "https://github.com/wizeworksllc/wizelens-plugins",
+  "installation_notes": "Streamable HTTP extension with OAuth browser authentication to your WizeLens account.",
+  "is_builtin": false,
+  "endorsed": false,
+  "environmentVariables": []
+}

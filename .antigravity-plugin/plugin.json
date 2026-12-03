@@ -1,0 +1,33 @@
+{
+  "name": "wizelens",
+  "displayName": "WizeLens",
+  "description": "Read-only access to your WizeLens traces, errors, slow queries, logs, metrics, and alerts.",
+  "version": "1.0.0",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "WizeWorks LLC",
+    "email": "hello@wizelens.com"
+  },
+  "suggestedPrompts": [
+    "What broke in my apps in the last hour?",
+    "Which endpoints got slower today, and why?",
+    "Find the N+1 queries in orders-api and show me the SQL."
+  ],
+  "homepage": "https://wizelens.com/ai/",
+  "license": "MIT",
+  "keywords": [
+    "observability",
+    "tracing",
+    "opentelemetry",
+    "apm",
+    "errors",
+    "performance",
+    "n+1",
+    "sql",
+    "security",
+    "logs",
+    "metrics",
+    "mcp"
+  ],
+  "repository": "https://github.com/wizeworksllc/wizelens-plugins"
+}

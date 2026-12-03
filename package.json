@@ -1,0 +1,12 @@
+{
+  "name": "wizelens-plugins",
+  "private": true,
+  "type": "module",
+  "description": "WizeLens for every AI client: one source, every store's package.",
+  "license": "MIT",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

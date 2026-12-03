@@ -1,0 +1,36 @@
+name: publish
+# A tag v* publishes registry/server.json to the official MCP Registry as com.wizelens/mcp, and attaches the ChatGPT ZIP
+# to the GitHub release. The registry proves the name with the key whose public half is at
+# https://wizelens.com/.well-known/mcp-registry-auth (secret MCP_REGISTRY_KEY, hex, Ed25519).
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+env:
+  MCP_PUBLISHER_VERSION: v1.8.21
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/check.mjs && node scripts/build.mjs
+      - name: The tag matches the version
+        run: test "v$(node -p 'require("./wizelens.json").version')" = "$GITHUB_REF_NAME"
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Publish to the MCP Registry
+        working-directory: registry
+        env:
+          MCP_REGISTRY_KEY: ${{ secrets.MCP_REGISTRY_KEY }}
+        run: |
+          ../mcp-publisher login http --domain wizelens.com --private-key "$MCP_REGISTRY_KEY"
+          ../mcp-publisher publish
+      - name: Attach the ChatGPT ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/wizelens-openai.zip --title "WizeLens $GITHUB_REF_NAME" --notes "registry/server.json published as com.wizelens/mcp."

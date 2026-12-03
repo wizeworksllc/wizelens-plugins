@@ -1,0 +1,11 @@
+{
+  "name": "wizelens",
+  "version": "1.0.0",
+  "description": "Read-only access to your WizeLens traces, errors, slow queries, logs, metrics, and alerts.",
+  "mcpServers": {
+    "wizelens": {
+      "httpUrl": "https://mcp.wizelens.com"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

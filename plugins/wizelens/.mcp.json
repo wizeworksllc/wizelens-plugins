@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wizelens": {
+      "type": "http",
+      "url": "https://mcp.wizelens.com"
+    }
+  }
+}

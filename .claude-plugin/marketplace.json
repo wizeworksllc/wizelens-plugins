@@ -1,0 +1,42 @@
+{
+  "name": "wizelens",
+  "owner": {
+    "name": "WizeWorks LLC",
+    "email": "hello@wizelens.com"
+  },
+  "metadata": {
+    "description": "WizeLens for Claude Code: Read-only access to your WizeLens traces, errors, slow queries, logs, metrics, and alerts.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "wizelens",
+      "source": "./plugins/wizelens",
+      "description": "Ask your AI what broke. WizeLens gives it read-only access to your traces, errors, slow queries, N+1s, security risks, logs, and metrics, for only the projects you pick.",
+      "category": "monitoring",
+      "version": "1.0.0",
+      "author": {
+        "name": "WizeWorks LLC",
+        "email": "hello@wizelens.com",
+        "url": "https://wizelens.com"
+      },
+      "homepage": "https://wizelens.com/ai/",
+      "repository": "https://github.com/wizeworksllc/wizelens-plugins",
+      "license": "MIT",
+      "keywords": [
+        "observability",
+        "tracing",
+        "opentelemetry",
+        "apm",
+        "errors",
+        "performance",
+        "n+1",
+        "sql",
+        "security",
+        "logs",
+        "metrics",
+        "mcp"
+      ]
+    }
+  ]
+}
