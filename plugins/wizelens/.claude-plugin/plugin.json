@@ -1,5 +1,6 @@
 {
   "name": "wizelens",
+  "displayName": "WizeLens",
   "description": "Ask your AI what broke. WizeLens gives it read-only access to your traces, errors, slow queries, N+1s, security risks, logs, and metrics, for only the projects you pick.",
   "version": "1.0.0",
   "author": {
@@ -24,5 +25,8 @@
     "metrics",
     "mcp"
   ],
-  "privacyPolicyUrl": "https://wizelens.com/privacy/"
+  "privacyPolicyUrl": "https://wizelens.com/privacy/",
+  "termsOfServiceUrl": "https://wizelens.com/terms/",
+  "supportUrl": "https://github.com/wizeworksllc/wizelens/issues",
+  "documentationUrl": "https://wizelens.com/docs/ai-access/"
 }

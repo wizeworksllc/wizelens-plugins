@@ -46,7 +46,10 @@ function claude(w, skill) {
       metadata: { description: `${w.displayName} for Claude Code: ${w.short}`, version: w.version },
       plugins: [{ name: w.name, source: `./plugins/${w.name}`, description: w.oneLiner, category: "monitoring", ...meta }],
     }),
-    [`plugins/${w.name}/.claude-plugin/plugin.json`]: json({ name: w.name, description: w.oneLiner, ...meta, privacyPolicyUrl: w.urls.privacy }),
+    [`plugins/${w.name}/.claude-plugin/plugin.json`]: json({
+      name: w.name, displayName: w.displayName, description: w.oneLiner, ...meta, privacyPolicyUrl: w.urls.privacy,
+      termsOfServiceUrl: w.urls.terms, supportUrl: w.urls.support, documentationUrl: w.urls.docs,
+    }),
     [`plugins/${w.name}/.mcp.json`]: json({ mcpServers: { [w.name]: { type: "http", url: w.mcpUrl } } }),
     [`plugins/${w.name}/skills/investigate/SKILL.md`]: skill,
     [`plugins/${w.name}/README.md`]: `# ${w.displayName} for Claude Code\n\n${w.description.join("\n\n")}\n\n` +
