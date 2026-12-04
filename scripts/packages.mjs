@@ -34,6 +34,9 @@ function gemini(w, skill) {
   };
 }
 
+/** Claude's directory reads .claude-plugin/icon.png (512 to 2048 px) once, on the first save. */
+export const CLAUDE_ASSETS = { "plugins/wizelens/.claude-plugin/icon.png": "assets/logo.png" };
+
 function claude(w, skill) {
   const author = { name: w.developer.name, email: w.developer.email, url: w.developer.url };
   const meta = { version: w.version, author, homepage: w.urls.website, repository: w.urls.repository, license: w.license, keywords: w.keywords };
@@ -43,7 +46,7 @@ function claude(w, skill) {
       metadata: { description: `${w.displayName} for Claude Code: ${w.short}`, version: w.version },
       plugins: [{ name: w.name, source: `./plugins/${w.name}`, description: w.oneLiner, category: "monitoring", ...meta }],
     }),
-    [`plugins/${w.name}/.claude-plugin/plugin.json`]: json({ name: w.name, description: w.oneLiner, ...meta }),
+    [`plugins/${w.name}/.claude-plugin/plugin.json`]: json({ name: w.name, description: w.oneLiner, ...meta, privacyPolicyUrl: w.urls.privacy }),
     [`plugins/${w.name}/.mcp.json`]: json({ mcpServers: { [w.name]: { type: "http", url: w.mcpUrl } } }),
     [`plugins/${w.name}/skills/investigate/SKILL.md`]: skill,
     [`plugins/${w.name}/README.md`]: `# ${w.displayName} for Claude Code\n\n${w.description.join("\n\n")}\n\n` +

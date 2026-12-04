@@ -3,7 +3,7 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, statSync, writeFile
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { OPENAI_ASSETS } from "./openai.mjs";
-import { allPackages } from "./packages.mjs";
+import { allPackages, CLAUDE_ASSETS } from "./packages.mjs";
 import { zip } from "./zip.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -12,7 +12,7 @@ const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).is
 
 const files = allPackages();
 for (const [path, content] of Object.entries(files)) write(path, content);
-for (const [to, from] of Object.entries(OPENAI_ASSETS)) mkdirSync(dirname(join(root, to)), { recursive: true }), copyFileSync(join(root, from), join(root, to));
+for (const [to, from] of Object.entries({ ...OPENAI_ASSETS, ...CLAUDE_ASSETS })) mkdirSync(dirname(join(root, to)), { recursive: true }), copyFileSync(join(root, from), join(root, to));
 
 const openai = join(root, "openai");
 const entries = walk(openai).sort().map((f) => [relative(openai, f).split("\\").join("/"), readFileSync(f)]);

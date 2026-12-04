@@ -23,5 +23,6 @@
     "logs",
     "metrics",
     "mcp"
-  ]
+  ],
+  "privacyPolicyUrl": "https://wizelens.com/privacy/"
 }
