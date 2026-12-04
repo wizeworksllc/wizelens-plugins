@@ -5,6 +5,7 @@ name: publish
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch: # run on a tag ref: gh workflow run publish --ref v1.0.0
 permissions:
   contents: write
 env:
