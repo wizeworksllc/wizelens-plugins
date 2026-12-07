@@ -12,7 +12,7 @@
     {
       "name": "wizelens",
       "source": "./plugins/wizelens",
-      "description": "Ask your AI what broke. WizeLens gives it read-only access to your traces, errors, slow queries, N+1s, security risks, logs, and metrics, for only the projects you pick.",
+      "description": "Connects Claude to WizeLens, open-source tracing for your apps. Ask what broke or got slow: Claude reads your traces, errors, SQL, N+1s, logs and metrics. Read-only, for the projects you pick.",
       "category": "monitoring",
       "version": "1.0.0",
       "author": {

@@ -26,6 +26,7 @@ max("short (MCP Registry description)", w.short, 100);
 max("displayName (OpenAI)", w.displayName, 30);
 max("tagline (OpenAI subtitle)", w.tagline, 30);
 max("oneLiner (Claude)", w.oneLiner, 200);
+max("claudePluginDescription", w.claudePluginDescription, 200);
 max("description (Claude)", w.description.join("\n\n"), 2000);
 must(words(w.googleDescription) < 30 && (w.googleDescription.match(/[.!?](\s|$)/g) ?? []).length === 1, "googleDescription: one sentence under 30 words (Google)");
 must(w.capabilities.length >= 3, "capabilities: at least 3 (Google)");

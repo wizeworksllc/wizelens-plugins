@@ -21,6 +21,7 @@
   "tagline": "See what every request did",
   "short": "Read-only access to your WizeLens traces, errors, slow queries, logs, metrics, and alerts.",
   "oneLiner": "Ask your AI what broke. WizeLens gives it read-only access to your traces, errors, slow queries, N+1s, security risks, logs, and metrics, for only the projects you pick.",
+  "claudePluginDescription": "Connects Claude to WizeLens, open-source tracing for your apps. Ask what broke or got slow: Claude reads your traces, errors, SQL, N+1s, logs and metrics. Read-only, for the projects you pick.",
   "googleDescription": "WizeLens lets you ask about your apps' traces, errors, slow queries, logs, and metrics, read-only, for the projects you pick.",
   "description": [
     "WizeLens records what every request in your apps did, from the browser click down to the SQL, across every service, and finds the N+1 queries, slow queries, errors, and security risks for you. This connection lets your AI read it.",

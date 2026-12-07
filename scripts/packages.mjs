@@ -44,10 +44,10 @@ function claude(w, skill) {
     ".claude-plugin/marketplace.json": json({
       name: w.name, owner: { name: w.developer.name, email: w.developer.email },
       metadata: { description: `${w.displayName} for Claude Code: ${w.short}`, version: w.version },
-      plugins: [{ name: w.name, source: `./plugins/${w.name}`, description: w.oneLiner, category: "monitoring", ...meta }],
+      plugins: [{ name: w.name, source: `./plugins/${w.name}`, description: w.claudePluginDescription, category: "monitoring", ...meta }],
     }),
     [`plugins/${w.name}/.claude-plugin/plugin.json`]: json({
-      name: w.name, displayName: w.displayName, description: w.oneLiner, ...meta, privacyPolicyUrl: w.urls.privacy,
+      name: w.name, displayName: w.displayName, description: w.claudePluginDescription, ...meta, privacyPolicyUrl: w.urls.privacy,
       termsOfServiceUrl: w.urls.terms, supportUrl: w.urls.support, documentationUrl: w.urls.docs,
     }),
     [`plugins/${w.name}/.mcp.json`]: json({ mcpServers: { [w.name]: { type: "http", url: w.mcpUrl } } }),
