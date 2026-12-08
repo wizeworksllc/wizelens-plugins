@@ -35,7 +35,7 @@ must(w.googlePrompts.some((p) => !p.startsWith("@") && p.includes(w.displayName)
 must(w.prompts.length >= 3 && w.prompts.length <= 3, "prompts: exactly 3 (Antigravity allows at most 3; Microsoft needs at least 3)");
 must(w.keywords.length <= 25, "keywords: at most 25 (OpenAI)");
 must(OPENAI_TEST_CASES.positive.length === 5 && OPENAI_TEST_CASES.negative.length === 3, "OpenAI: exactly 5 positive and 3 negative test cases");
-for (const t of OPENAI_TEST_CASES.positive) for (const tool of t.tools_triggered) must(w.tools.includes(tool), `OpenAI test case names an unknown tool: ${tool}`);
+for (const t of OPENAI_TEST_CASES.positive) for (const tool of t.tools_triggered.split(", ")) must(w.tools.includes(tool), `OpenAI test case names an unknown tool: ${tool}`);
 must(Object.values(w.urls).every((u) => u.startsWith("https://")), "urls: every one HTTPS (OpenAI, Claude)");
 must(w.mcpUrl.startsWith("https://"), "mcpUrl: HTTPS");
 

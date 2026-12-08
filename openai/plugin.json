@@ -30,7 +30,7 @@
       "interface": {
         "displayName": "WizeLens",
         "shortDescription": "See what every request did",
-        "longDescription": "WizeLens records what every request in your apps did, from the browser click down to the SQL, across every service, and finds the N+1 queries, slow queries, errors, and security risks for you. This connection lets your AI read it.\n\nAsk what broke in the last hour, which endpoints got slower after a release, where the N+1 queries are, or what one failing request did across three services. The AI answers from your real traffic: request counts, error rates, p95 latency, stack traces, the SQL that ran, logs, and metrics.\n\nIt can only read. No tool can change a setting, delete data, or send anything. You sign in with your WizeLens account and pick one organization and the projects the AI may see; it never sees any other. Secrets such as passwords, tokens, and cookies are redacted before WizeLens stores anything, so the AI never sees them either. Every call is in your organization's audit log with the person and the app that made it, and you can end the connection any time under Account, My apps.\n\nWizeLens is open source and works with .NET, Node.js, React, Java, Python, and Go. MCP access is on every WizeLens Cloud plan, the free one too.",
+        "longDescription": "WizeLens records what every request in your apps did, from the browser click down to the SQL, across every service, and finds the N+1 queries, slow queries, errors, and security risks for you. This connection lets your AI read it.\n\nAsk what broke in the last hour, which endpoints got slower after a release, where the N+1 queries are, or what one failing request did across three services. The AI answers from your real traffic: request counts, error rates, p95 latency, stack traces, the SQL that ran, logs, and metrics.\n\nIt can only read. No tool can change a setting, delete data, or send anything. You sign in with your WizeLens account and pick one organization and the projects the AI may see; it never sees any other. Secrets such as passwords, tokens, and cookies are redacted before WizeLens stores anything, so the AI never sees them either. Every call is in your organization's audit log with the person and the app that made it, and you can end the connection any time under Account, My apps.\n\nWizeLens is open source and works with .NET, Node.js, React, Java, Python, and Go.",
         "developerName": "WizeWorks LLC",
         "category": "Developer Tools",
         "websiteURL": "https://wizelens.com/ai/",
@@ -52,42 +52,31 @@
             {
               "description": "Overview of every service",
               "prompt": "How are my apps doing over the last 24 hours?",
-              "tools_triggered": [
-                "get_overview"
-              ],
+              "tools_triggered": "get_overview",
               "expected_behavior": "Summarizes requests, error rate, and p95 per service from get_overview, and names the services that need attention."
             },
             {
               "description": "Recent errors with stack traces",
               "prompt": "What errors happened in the last hour, and where do they come from?",
-              "tools_triggered": [
-                "get_errors"
-              ],
+              "tools_triggered": "get_errors",
               "expected_behavior": "Lists the newest errors with their service, endpoint, and the top of each stack trace."
             },
             {
               "description": "N+1 queries",
               "prompt": "Are there any N+1 queries in my app? Show me the SQL.",
-              "tools_triggered": [
-                "find_n_plus_one"
-              ],
+              "tools_triggered": "find_n_plus_one",
               "expected_behavior": "Lists the repeated query shapes, how often each repeats per request, and quotes the SQL."
             },
             {
               "description": "One request across services",
               "prompt": "Find the slowest request from the last hour and walk me through what it did.",
-              "tools_triggered": [
-                "list_traces",
-                "get_trace"
-              ],
+              "tools_triggered": "list_traces, get_trace",
               "expected_behavior": "Picks the slowest trace with list_traces, then explains its spans in order with get_trace, naming where the time went."
             },
             {
               "description": "Security risks from real traffic",
               "prompt": "What security risks does WizeLens see in my traffic?",
-              "tools_triggered": [
-                "find_security_issues"
-              ],
+              "tools_triggered": "find_security_issues",
               "expected_behavior": "Lists the risks found, most severe first, with the OWASP category and an example trace for each."
             }
           ],

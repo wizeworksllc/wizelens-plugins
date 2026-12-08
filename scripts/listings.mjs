@@ -17,7 +17,7 @@ function claude(w) {
 }
 
 function chatgpt(w) {
-  const pos = OPENAI_TEST_CASES.positive.map((t, i) => `${i + 1}. ${t.prompt} → ${t.tools_triggered.join(", ")}: ${t.expected_behavior}`);
+  const pos = OPENAI_TEST_CASES.positive.map((t, i) => `${i + 1}. ${t.prompt} → ${t.tools_triggered}: ${t.expected_behavior}`);
   const neg = OPENAI_TEST_CASES.negative.map((t, i) => `${i + 1}. ${t.prompt} (${t.description})`);
   return page("ChatGPT and Codex: plugin", "platform.openai.com/plugins → Upload new or existing plugin → With MCP (an org owner, org verified)", [
     field("ZIP", "dist/wizelens-openai.zip (npm run build)"), field("Display name", w.displayName, 30), field("Subtitle", w.tagline, 30),

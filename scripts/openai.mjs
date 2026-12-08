@@ -5,11 +5,11 @@ const SCHEMA = "https://agent-plugins.org/schemas/1.0.0";
 
 /** Exactly 5: OpenAI's review runs each against the reviewer account, which has the "WizeLens Demo" sample data. */
 const POSITIVE = [
-  { description: "Overview of every service", prompt: "How are my apps doing over the last 24 hours?", tools_triggered: ["get_overview"], expected_behavior: "Summarizes requests, error rate, and p95 per service from get_overview, and names the services that need attention." },
-  { description: "Recent errors with stack traces", prompt: "What errors happened in the last hour, and where do they come from?", tools_triggered: ["get_errors"], expected_behavior: "Lists the newest errors with their service, endpoint, and the top of each stack trace." },
-  { description: "N+1 queries", prompt: "Are there any N+1 queries in my app? Show me the SQL.", tools_triggered: ["find_n_plus_one"], expected_behavior: "Lists the repeated query shapes, how often each repeats per request, and quotes the SQL." },
-  { description: "One request across services", prompt: "Find the slowest request from the last hour and walk me through what it did.", tools_triggered: ["list_traces", "get_trace"], expected_behavior: "Picks the slowest trace with list_traces, then explains its spans in order with get_trace, naming where the time went." },
-  { description: "Security risks from real traffic", prompt: "What security risks does WizeLens see in my traffic?", tools_triggered: ["find_security_issues"], expected_behavior: "Lists the risks found, most severe first, with the OWASP category and an example trace for each." },
+  { description: "Overview of every service", prompt: "How are my apps doing over the last 24 hours?", tools_triggered: "get_overview", expected_behavior: "Summarizes requests, error rate, and p95 per service from get_overview, and names the services that need attention." },
+  { description: "Recent errors with stack traces", prompt: "What errors happened in the last hour, and where do they come from?", tools_triggered: "get_errors", expected_behavior: "Lists the newest errors with their service, endpoint, and the top of each stack trace." },
+  { description: "N+1 queries", prompt: "Are there any N+1 queries in my app? Show me the SQL.", tools_triggered: "find_n_plus_one", expected_behavior: "Lists the repeated query shapes, how often each repeats per request, and quotes the SQL." },
+  { description: "One request across services", prompt: "Find the slowest request from the last hour and walk me through what it did.", tools_triggered: "list_traces, get_trace", expected_behavior: "Picks the slowest trace with list_traces, then explains its spans in order with get_trace, naming where the time went." },
+  { description: "Security risks from real traffic", prompt: "What security risks does WizeLens see in my traffic?", tools_triggered: "find_security_issues", expected_behavior: "Lists the risks found, most severe first, with the OWASP category and an example trace for each." },
 ];
 
 /** Exactly 3: requests the plugin must not act on, because its tools only read WizeLens data. */
@@ -40,7 +40,7 @@ export function openaiFiles(w, skill) {
   };
   const mcp = {
     $schema: `${SCHEMA}/mcp.schema.json`,
-    mcpServers: { [w.name]: { type: "streamable-http", url: w.mcpUrl, extensions: { "com.openai": { auth: { type: "oauth", client: { mode: "dcr" } } } } } },
+    mcpServers: { [w.name]: { type: "streamable-http", url: w.mcpUrl, extensions: { "com.openai": { auth: { type: "oauth", authorizationUrl: `${w.oauthServer}/authorize`, tokenUrl: `${w.oauthServer}/token`, registrationUrl: `${w.oauthServer}/register`, client: { mode: "dcr" } } } } } },
   };
   return { "openai/plugin.json": json(plugin), "openai/mcp.json": json(mcp), "openai/skills/investigate/SKILL.md": skill };
 }
