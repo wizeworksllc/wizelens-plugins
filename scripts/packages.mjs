@@ -38,6 +38,8 @@ function gemini(w, skill) {
 export const CLAUDE_ASSETS = { "plugins/wizelens/.claude-plugin/icon.png": "assets/logo.png" };
 
 function claude(w, skill) {
+  // The directory refuses any README text change (it has install commands), so keep its words fixed.
+  const readme = [...w.description.slice(0, -1), `${w.description.at(-1)} ${w.claudeReadmeNote}`];
   const author = { name: w.developer.name, email: w.developer.email, url: w.developer.url };
   const meta = { version: w.version, author, homepage: w.urls.website, repository: w.urls.repository, license: w.license, keywords: w.keywords };
   return {
@@ -52,7 +54,7 @@ function claude(w, skill) {
     }),
     [`plugins/${w.name}/.mcp.json`]: json({ mcpServers: { [w.name]: { type: "http", url: w.mcpUrl } } }),
     [`plugins/${w.name}/skills/investigate/SKILL.md`]: skill,
-    [`plugins/${w.name}/README.md`]: `# ${w.displayName} for Claude Code\n\n${w.description.join("\n\n")}\n\n` +
+    [`plugins/${w.name}/README.md`]: `# ${w.displayName} for Claude Code\n\n${readme.join("\n\n")}\n\n` +
       `## Install\n\n\`\`\`\n/plugin install ${w.name} --marketplace ${w.urls.repository.replace("https://github.com/", "")}\n\`\`\`\n\n` +
       `## What you get\n\n- The ${w.displayName} MCP server at \`${w.mcpUrl}\`. Run \`/mcp\` and choose **${w.name}** to sign in.\n` +
       `- The \`investigate\` skill: how to go from "what broke?" to the request and the line of SQL behind it.\n\n` +
